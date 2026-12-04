@@ -8122,6 +8122,7 @@ var
   DC: HDC;
   HeaderTarget: TRect;
   BorderSize: TSize;
+  SaveIndex: Integer;
 begin
   if tsVCLDragging in FStates then
     ImageList_DragShowNolock(False);
@@ -8138,7 +8139,25 @@ begin
   else
     GetUpdateRect(Handle, FUpdateRect, True);
 
-  inherited;
+  // Follow-up to #632: PaintTo places the client area right inside the border, but the header (non-client area)
+  // lies between them, so the rows would start at the top and the header would then cover the first one. Move
+  // the client paint below the header, as on screen. FHeaderRect already includes BorderWidth and the bevel,
+  // which PaintTo has applied, so subtract them (GetBorderDimensions is negative). WM_PRINTCLIENT does not come
+  // through here.
+  if (Message.DC <> 0) and (csPaintCopy in ControlState) and (hoVisible in FHeader.Options) then
+  begin
+    BorderSize := GetBorderDimensions;
+    SaveIndex := SaveDC(Message.DC);
+    try
+      MoveWindowOrg(Message.DC, FHeaderRect.Left + BorderSize.cx, FHeaderRect.Bottom + BorderSize.cy);
+      IntersectClipRect(Message.DC, 0, 0, ClientWidth, ClientHeight);
+      inherited;
+    finally
+      RestoreDC(Message.DC, SaveIndex);
+    end;
+  end
+  else
+    inherited;
 
   if tsVCLDragging in FStates then
     ImageList_DragShowNolock(True);
