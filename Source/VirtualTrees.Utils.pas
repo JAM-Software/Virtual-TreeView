@@ -141,6 +141,14 @@ function Divide(const Dimension: Integer; const DivideBy: Integer): Integer; ove
 /// </summary>
 function Divide(const Dimension: Single; const DivideBy: Integer): Single; overload; inline;
 
+{$if CompilerVersion < 32}
+/// <summary>
+/// Winapi.Windows declares GetTickCount64() only since RAD Studio 10.2, see issue #1410.
+/// </summary>
+function GetTickCount64: UInt64; stdcall;
+{$EXTERNALSYM GetTickCount64}
+{$ifend}
+
 function ToUInt8(const AValue: Int16): UInt8; overload; inline;
 function ToUInt8(const AValue: Int32): UInt8; overload; inline;
 function ToUInt8(const AValue: Int64): UInt8; overload; inline;
@@ -163,8 +171,6 @@ function ToUInt32(const AValue: UInt32): UInt32; overload; inline;
 function ToUInt32(const AValue: UInt64): UInt32; overload; inline;
 
 function ToInt64(const AValue: Int32): Int64; overload; inline;
-function ToInt64(const AValue: UInt32): Int64; overload; inline;
-function ToInt64(const AValue: Int64): Int64; overload; inline;
 function ToInt64(const AValue: UInt64): Int64; overload; inline;
 
 function ToNativeInt(const AValue: Int64): NativeInt; overload; inline;
@@ -193,6 +199,13 @@ uses
 
 const
   WideLF = Char(#10);
+
+{$if CompilerVersion < 32}
+// Issue #1410: Same import as in Winapi.Windows of RAD Studio 10.2 and later.
+{$WARN SYMBOL_PLATFORM OFF} // W1002 for "delayed"
+function GetTickCount64; external kernel32 name 'GetTickCount64' delayed;
+{$WARN SYMBOL_PLATFORM DEFAULT}
+{$ifend}
 
 procedure ApplyDragImage(const pDataObject: IDataObject; pBitmap: TBitmap);
 var
