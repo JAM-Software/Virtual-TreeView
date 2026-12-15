@@ -31,7 +31,7 @@ uses
   StrEdit,DesignIntf, VCLEditors, PropertyCategories, ColnEdit,
   Vcl.Dialogs, Vcl.Graphics, Vcl.ImgList, Vcl.Controls,
   VirtualTrees.ClipBoard, VirtualTrees.Actions, VirtualTrees, VirtualTrees.DrawTree,
-  VirtualTrees.HeaderPopup, VirtualTrees.BaseTree;
+  VirtualTrees.HeaderPopup, VirtualTrees.BaseTree, VirtualTrees.Utils;
 
 type
   // The usual trick to make a protected property accessible in the ShowCollectionEditor call below.
@@ -334,7 +334,8 @@ var
   I : integer;
   S: TIntegerSet;
 begin
-  Integer(S) := GetOrdValue;
+  I := ToInt32(GetOrdValue);
+  Integer(S) := I;
   Result := '';
   for I := 0 to SizeOf(Integer) * 8 - 1 do
     if I in S then
@@ -355,7 +356,7 @@ type
 constructor TVTColumnOptionsElementsProperty.Create(Parent: TPropertyEditor; AElement: Integer);
 var
   MinValue: integer;
-  I: Integer;
+  I: NativeInt;
 begin
   inherited Create(Parent, AElement);
   MinValue := GetTypeData(GetTypeData(GetPropType).CompType^).MinValue;
@@ -369,11 +370,13 @@ procedure TVTColumnOptionsElementsProperty.UpdateOrdValue;
 var
   S: TIntegerSet;
   I: Integer;
+  Buffer: Int32;
 begin
   // Changes only the specific bit in the set
   for I := 0 to TPropertyEditorHack(Self).FPropCount - 1 do
     begin
-      Integer(S) := GetOrdProp(FPropList[I].Instance, FPropList[I].PropInfo);
+      Buffer := ToInt32(GetOrdProp(FPropList[I].Instance, FPropList[I].PropInfo));
+      Integer(S) := Buffer;
       if FBit in S then
         Exclude(S, FBit)
       else
