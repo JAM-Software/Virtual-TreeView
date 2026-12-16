@@ -122,7 +122,7 @@ type
   TVSTTextType             = VirtualTrees.Types.TVSTTextType;
   TVTHintMode              = VirtualTrees.Types.TVTHintMode;
   TItemEraseAction         = VirtualTrees.Types.TItemEraseAction;
-  TBaseVirtualTree         = VirtualTrees.BaseTree.TBaseVirtualTree;
+{$IFNDEF VER280}TBaseVirtualTree         = VirtualTrees.BaseTree.TBaseVirtualTree;{$ENDIF}
   IVTEditLink              = VirtualTrees.BaseTree.IVTEditLink;
   TVTHeaderNotifyEvent     = VirtualTrees.BaseTree.TVTHeaderNotifyEvent;
   TVTCompareEvent          = VirtualTrees.BaseTree.TVTCompareEvent;
