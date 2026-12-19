@@ -73,10 +73,12 @@ type
     [Test]
     procedure CheckImagesPropertyCreatesImagesOnDemand;
 
+    {$if CompilerVersion >= 33} // TControl.CurrentPPI needs RAD Studio 10.3 or later
     /// After a DPI change the check images are created in the new size, but
     /// only for trees that use them.
     [Test]
     procedure CheckImagesAreScaledAfterDpiChange;
+    {$ifend}
   end;
 
 implementation
@@ -87,7 +89,8 @@ uses
   System.Rtti,
   Vcl.Controls,
   Vcl.Themes,
-  VirtualTrees.BaseTree;
+  VirtualTrees.BaseTree,
+  VirtualTrees.StyleHooks;
 
 const
   cNodeCount = 3;
@@ -280,6 +283,7 @@ begin
   Assert.IsTrue(lTree.CheckImages.Count > 0, 'The check images must not be empty');
 end;
 
+{$if CompilerVersion >= 33}
 procedure TVTCheckImagesIssue1082Tests.CheckImagesAreScaledAfterDpiChange;
 var
   lWithChecks, lWithoutChecks: TVirtualStringTree;
@@ -297,12 +301,14 @@ begin
   Assert.IsNull(CheckImagesField(lWithoutChecks), 'A DPI change must not create the check images without toCheckSupport');
   Assert.IsNotNull(CheckImagesField(lWithChecks), 'The check images must be created again after a DPI change');
   // The size of the system check images follows the PPI only if they are taken from the theme, see CreateSystemImageSet()
-  if StyleServices(lWithChecks).Enabled and StyleServices(lWithChecks).IsSystemStyle then
+  // VTStyleServices() instead of StyleServices(AControl), which needs RAD Studio 10.4 or later
+  if VTStyleServices(lWithChecks).Enabled and VTStyleServices(lWithChecks).IsSystemStyle then
     Assert.IsTrue(lWithChecks.CheckImages.Width > lOldWidth,
       Format('The check images were not scaled: width %d before and %d after the DPI change', [lOldWidth, lWithChecks.CheckImages.Width]));
   Assert.IsTrue(CheckBoxHit(lWithChecks), 'The check box of the node is not hit after the DPI change');
   AssertCheckBoxPainted(lWithChecks);
 end;
+{$ifend}
 
 initialization
   TDUnitX.RegisterTestFixture(TVTCheckImagesIssue1082Tests);
