@@ -19,6 +19,7 @@ uses
   System.Classes,
   System.SyncObjs,
   Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
@@ -44,7 +45,7 @@ type
   [TestFixture]
   TVTClipboardInUseTests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     procedure TreeGetText(Sender: TBaseVirtualTree; Node: PVirtualNode; Column: TColumnIndex;
       TextType: TVSTTextType; var CellText: string);
@@ -153,7 +154,7 @@ end;
 
 procedure TVTClipboardInUseTests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;
   fTree.Align := alClient;

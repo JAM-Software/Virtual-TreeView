@@ -36,13 +36,14 @@ uses
   System.Types,
   Winapi.Messages,
   Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
   [TestFixture]
   TVTHeaderHintIssue728Tests = class
   strict private
-    FForm: TForm;
+    FForm: TVTTestForm;
     FTree: TVirtualStringTree;
     FOldTreeProc: TWndMethod;
     FHintShowPauseCount: Integer;
@@ -112,7 +113,7 @@ begin
   else
     FormTop := 60;
 
-  FForm := TForm.CreateNew(nil);
+  FForm := TVTTestForm.CreateNew(nil);
   FForm.SetBounds(FormLeft, FormTop, 420, 300);
 
   FTree := TVirtualStringTree.Create(FForm);

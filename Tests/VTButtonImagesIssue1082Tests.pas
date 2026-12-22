@@ -19,6 +19,7 @@ uses
   DUnitX.TestFramework,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees,
   VirtualTrees.Types;
@@ -27,7 +28,7 @@ type
   [TestFixture]
   TVTButtonImagesIssue1082Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     procedure OnInitNode(Sender: TBaseVirtualTree; ParentNode, Node: PVirtualNode;
       var InitialStates: TVirtualNodeInitStates);
@@ -112,7 +113,7 @@ end;
 
 procedure TVTButtonImagesIssue1082Tests.Setup;
 begin
-  fForm := TForm.CreateNew(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 300, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

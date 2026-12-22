@@ -26,6 +26,7 @@ uses
   System.Types,
   Vcl.Controls,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees,
   VirtualTrees.BaseTree,
@@ -37,7 +38,7 @@ type
   [TestFixture]
   TVTCellSelectionIssue1400Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     fNode0, fNode1: PVirtualNode;
     function SelectedCellSet: string;
@@ -95,7 +96,7 @@ end;
 
 procedure TVTCellSelectionIssue1400Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 400, 160);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

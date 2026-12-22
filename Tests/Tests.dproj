@@ -124,6 +124,7 @@
         <DCCReference Include="VTButtonImagesIssue1082Tests.pas"/>
         <DCCReference Include="VTCheckImagesIssue1082Tests.pas"/>
         <DCCReference Include="VTSortGlyphAboveCaptionIssue1242Tests.pas"/>
+        <DCCReference Include="VTTestForm.pas"/>
         <DCCReference Include="VirtualTrees.MouseUtils.pas"/>
         <DCCReference Include="VTCellSelectionTests.VisibilityForm.pas">
             <Form>VisibilityForm</Form>

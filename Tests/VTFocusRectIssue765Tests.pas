@@ -19,6 +19,7 @@ uses
   Classes,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees;
 
@@ -26,7 +27,7 @@ type
   [TestFixture]
   TVTFocusRectIssue765Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     procedure OnGetText(Sender: TBaseVirtualTree; Node: PVirtualNode; Column: TColumnIndex;
       TextType: TVSTTextType; var CellText: string);
@@ -63,7 +64,7 @@ procedure TVTFocusRectIssue765Tests.Setup;
 var
   I: Integer;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 520, 420);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

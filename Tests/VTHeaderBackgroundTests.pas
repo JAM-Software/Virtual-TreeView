@@ -16,6 +16,7 @@ uses
   Classes,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees;
 
@@ -23,7 +24,7 @@ type
   [TestFixture]
   TVTHeaderBackgroundTests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     /// Renders the header offscreen and counts the pixels of the given color in the
     /// horizontal range [FromX, ToX) of the header band (edges excluded).
@@ -63,7 +64,7 @@ procedure TVTHeaderBackgroundTests.Setup;
 var
   I: Integer;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 420, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

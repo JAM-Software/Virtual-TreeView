@@ -5,6 +5,7 @@ interface
 uses
   DUnitX.TestFramework,
   Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
@@ -13,7 +14,7 @@ type
   TVirtualStringTreeTests = class(TObject)
   strict private
     fTree: TVirtualStringTree;
-    fForm: TForm;
+    fForm: TVTTestForm;
     procedure FreeNode(Sender: TBaseVirtualTree; Node: PVirtualNode);
   public
     [Setup]
@@ -45,7 +46,7 @@ end;
 
 procedure TVirtualStringTreeTests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.OnFreeNode := FreeNode;
   fTree.Parent := fForm;
