@@ -125,6 +125,7 @@
             <Form>VisibilityForm</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="VTTestForm.pas"/>
         <DCCReference Include="VirtualTrees.MouseUtils.pas"/>
         <DCCReference Include="VTCellSelectionTests.VTSelectionTestForm.pas">
             <Form>SelectionTestForm</Form>

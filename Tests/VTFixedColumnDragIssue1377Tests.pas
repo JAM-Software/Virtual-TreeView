@@ -19,13 +19,14 @@ uses
   DUnitX.TestFramework,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
   [TestFixture]
   TVTFixedColumnDragIssue1377Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
   public
     [Setup]
@@ -57,7 +58,7 @@ procedure TVTFixedColumnDragIssue1377Tests.Setup;
 var
   I: Integer;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 420, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

@@ -24,6 +24,7 @@ uses
   Vcl.Controls,
   Vcl.ExtCtrls,
   Vcl.Forms,
+  VTTestForm,
   VirtualTrees,
   VirtualTrees.Types;
 
@@ -105,10 +106,10 @@ end;
 
 procedure TVTDefaultNodeHeightIssue1375Tests.LoadingDoesNotCreateWindowHandle;
 var
-  lForm: TForm;
+  lForm: TVTTestForm;
   lTree: TVirtualStringTree;
 begin
-  lForm := TForm.CreateNew(nil);
+  lForm := TVTTestForm.CreateNew(nil);
   try
     LoadFromDfmText(lForm, cFormDfm);
     lTree := FindTree(lForm);
@@ -164,11 +165,11 @@ procedure TVTDefaultNodeHeightIssue1375Tests.DefaultNodeHeightSetAtRuntimeIsKept
 const
   cNodeHeight = 40;
 var
-  lForm: TForm;
+  lForm: TVTTestForm;
   lTree: TVirtualStringTree;
   lNode: PVirtualNode;
 begin
-  lForm := TForm.CreateNew(nil);
+  lForm := TVTTestForm.CreateNew(nil);
   try
     lTree := TVirtualStringTree.Create(lForm);
     lTree.Parent := lForm;

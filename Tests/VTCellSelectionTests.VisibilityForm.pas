@@ -4,10 +4,13 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, VirtualTrees.BaseAncestorVCL,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, VTTestForm, VirtualTrees.BaseAncestorVCL,
   VirtualTrees.BaseTree, VirtualTrees.AncestorVCL, VirtualTrees, Vcl.StdCtrls;
 
 type
+  // Keeps "class(TForm)" below, which the form designer of the IDE needs, but uses the base class for tests.
+  TForm = class(TVTTestForm);
+
   TVisibilityForm = class(TForm)
     VST1: TVirtualStringTree;
     btnCheck: TButton;

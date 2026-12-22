@@ -30,6 +30,7 @@ Important Directories
 
 - [`Tests/`](Tests/) - **Unit-test code** for the DUnitX framework.
   - Do not add code to the production code under [`Source/`](Source/) only to make it testable (e.g. test hooks, extra public or protected members, visibility changes) without asking the user first. Write tests against the existing public interface or use helper classes in the test project.
+  - Use `TVTTestForm` from [`VTTestForm.pas`](Tests/VTTestForm.pas) instead of `TForm` for all forms in the tests. It does not take the focus away from the application the user is working with.
 
 ### Sample Projects
 
