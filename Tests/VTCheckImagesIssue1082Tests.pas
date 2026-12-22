@@ -301,7 +301,7 @@ begin
   Assert.IsNull(CheckImagesField(lWithoutChecks), 'A DPI change must not create the check images without toCheckSupport');
   Assert.IsNotNull(CheckImagesField(lWithChecks), 'The check images must be created again after a DPI change');
   // The size of the system check images follows the PPI only if they are taken from the theme, see CreateSystemImageSet()
-  // VTStyleServices() instead of StyleServices(AControl), which needs RAD Studio 10.4 or later
+  // StyleServices(AControl) needs RAD Studio 10.4 or later
   if VTStyleServices(lWithChecks).Enabled and VTStyleServices(lWithChecks).IsSystemStyle then
     Assert.IsTrue(lWithChecks.CheckImages.Width > lOldWidth,
       Format('The check images were not scaled: width %d before and %d after the DPI change', [lOldWidth, lWithChecks.CheckImages.Width]));
