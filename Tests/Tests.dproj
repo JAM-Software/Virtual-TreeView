@@ -105,7 +105,25 @@
         <DCCReference Include="VTWorkerThreadIssue1001Tests.pas"/>
         <DCCReference Include="VTOnEditCancelledTests.pas"/>
         <DCCReference Include="VTOnDrawTextTests.pas"/>
+        <DCCReference Include="VTFocusChangedIssue1379Tests.pas"/>
+        <DCCReference Include="VTHeaderHintIssue728Tests.pas"/>
+        <DCCReference Include="VTFocusRectIssue765Tests.pas"/>
+        <DCCReference Include="VTPaintTreeIssue1074Tests.pas"/>
+        <DCCReference Include="VTBandsIssue1091Tests.pas"/>
+        <DCCReference Include="VTFixedColumnDragIssue1377Tests.pas"/>
+        <DCCReference Include="VTScaleNodeHeightsIssue1408Tests.pas"/>
+        <DCCReference Include="VTScrollRangeIssue983Tests.pas"/>
+        <DCCReference Include="VTHeaderBackgroundTests.pas"/>
         <DCCReference Include="VTCellSelectionTests.pas"/>
+        <DCCReference Include="VTCellSelectionIssue1400Tests.pas"/>
+        <DCCReference Include="VTSelectedCountIssue1197Tests.pas"/>
+        <DCCReference Include="VTPaintToIssue632Tests.pas"/>
+        <DCCReference Include="VTToggleNodeIssue1415Tests.pas"/>
+        <DCCReference Include="VTClipboardInUseTests.pas"/>
+        <DCCReference Include="VTDefaultNodeHeightIssue1375Tests.pas"/>
+        <DCCReference Include="VTButtonImagesIssue1082Tests.pas"/>
+        <DCCReference Include="VTCheckImagesIssue1082Tests.pas"/>
+        <DCCReference Include="VTSortGlyphAboveCaptionIssue1242Tests.pas"/>
         <DCCReference Include="VirtualTrees.MouseUtils.pas"/>
         <DCCReference Include="VTCellSelectionTests.VisibilityForm.pas">
             <Form>VisibilityForm</Form>
