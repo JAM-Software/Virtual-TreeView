@@ -17,7 +17,7 @@ interface
 uses
   DUnitX.TestFramework,
   Classes,
-  Vcl.Forms,
+  VTTestForm,
   VirtualTrees,
   VirtualTrees.Types,
   VirtualTrees.BaseTree;
@@ -32,7 +32,7 @@ type
   [TestFixture]
   TVTSelectedCountIssue1197Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TTestTree;
     fCountInEvent: Integer;      // SelectedCount, wie es das Event sieht
     fActualInEvent: Integer;     // tatsaechlich selektierte Knoten zum selben Zeitpunkt
@@ -73,7 +73,7 @@ end;
 
 procedure TVTSelectedCountIssue1197Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fTree := TTestTree.Create(fForm);
   fTree.Parent := fForm;
   fTree.TreeOptions.SelectionOptions := fTree.TreeOptions.SelectionOptions + [toMultiSelect];

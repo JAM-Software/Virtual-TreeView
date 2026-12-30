@@ -17,14 +17,14 @@ interface
 
 uses
   DUnitX.TestFramework,
-  Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
   [TestFixture]
   TVTFocusChangedIssue1379Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     fFocusChangedCount: Integer;
     procedure TreeFocusChangedStartsEdit(Sender: TBaseVirtualTree; Node: PVirtualNode;
@@ -54,7 +54,7 @@ uses
 
 procedure TVTFocusChangedIssue1379Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;
   fTree.TreeOptions.MiscOptions := fTree.TreeOptions.MiscOptions + [toEditable];

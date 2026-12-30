@@ -4,7 +4,7 @@ interface
 
 uses
   DUnitX.TestFramework,
-  Vcl.Forms,
+  VTTestForm,
   VirtualTrees, System.Types;
 
 type
@@ -13,7 +13,7 @@ type
   TVTOnDrawTextTests = class
   strict private
     fTree: TVirtualStringTree;
-    fForm: TForm;
+    fForm: TVTTestForm;
 
     FDrawText1Called: Boolean;
     FDrawTextEx1Called: Boolean;
@@ -123,7 +123,7 @@ begin
   FDrawText3Called := False;
   FDrawTextEx3Called := False;
 
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fTree := TVirtualStringTree.Create(fForm);
   fForm.InsertControl(fTree);
 

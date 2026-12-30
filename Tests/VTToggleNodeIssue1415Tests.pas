@@ -18,6 +18,7 @@ uses
   DUnitX.TestFramework,
   Winapi.Messages,
   Vcl.Forms,
+  VTTestForm,
   VirtualTrees,
   VirtualTrees.StyleHooks;
 
@@ -35,7 +36,7 @@ type
   [TestFixture]
   TVTToggleNodeIssue1415Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TScrollBarCountingTree;
     fExpandingCount: Integer;
     fChildCountOnExpanding: Cardinal;
@@ -97,7 +98,7 @@ procedure TVTToggleNodeIssue1415Tests.Setup;
 begin
   fExpandingCount := 0;
   fChildCountOnExpanding := 0;
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 320, 200);
   fTree := TScrollBarCountingTree.Create(fForm);
   fTree.Parent := fForm;

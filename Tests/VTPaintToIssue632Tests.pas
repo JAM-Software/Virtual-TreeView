@@ -20,6 +20,7 @@ uses
   Classes,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees,
   VirtualTrees.Types;
@@ -28,7 +29,7 @@ type
   [TestFixture]
   TVTPaintToIssue632Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     /// Rendert in eine weisse Bitmap und liefert Anzahl und Bounding-Box der Header-Pixel.
     function RenderAndMeasure(UsePrint: Boolean; Flags: Cardinal; out Bounds: TRect): Integer;
@@ -86,7 +87,7 @@ const
 
 procedure TVTPaintToIssue632Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 420, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

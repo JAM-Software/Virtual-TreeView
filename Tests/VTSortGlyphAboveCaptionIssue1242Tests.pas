@@ -15,6 +15,7 @@ uses
   System.Classes,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees;
 
@@ -22,7 +23,7 @@ type
   [TestFixture]
   TVTSortGlyphAboveCaptionTests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     /// Renders the header offscreen and returns the bounding box of the classic sort arrow
     /// (painted in clDkGray) within the first column. Returns an empty rect if none was found.
@@ -71,7 +72,7 @@ procedure TVTSortGlyphAboveCaptionTests.Setup;
 var
   I: Integer;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 520, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

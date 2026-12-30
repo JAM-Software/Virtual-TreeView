@@ -4,7 +4,7 @@ interface
 
 uses
   DUnitX.TestFramework,
-  Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
@@ -13,7 +13,7 @@ type
   TVTOnEditCancelledTests = class
   strict private
     fTree: TVirtualStringTree;
-    fForm: TForm;
+    fForm: TVTTestForm;
     FEditCancelled: Boolean;
     procedure TreeEditCancelled(Sender: TBaseVirtualTree; Column: TColumnIndex);
   public
@@ -45,7 +45,7 @@ uses
 
 procedure TVTOnEditCancelledTests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fTree := TVirtualStringTree.Create(fForm);
 end;
 

@@ -35,6 +35,7 @@ uses
   VTButtonImagesIssue1082Tests in 'VTButtonImagesIssue1082Tests.pas',
   VTCheckImagesIssue1082Tests in 'VTCheckImagesIssue1082Tests.pas',
   VTSortGlyphAboveCaptionIssue1242Tests in 'VTSortGlyphAboveCaptionIssue1242Tests.pas',
+  VTTestForm in 'VTTestForm.pas',
   VirtualTrees.MouseUtils in 'VirtualTrees.MouseUtils.pas',
   VTCellSelectionTests.VisibilityForm in 'VTCellSelectionTests.VisibilityForm.pas' {VisibilityForm},
   VTCellSelectionTests.VTSelectionTestForm in 'VTCellSelectionTests.VTSelectionTestForm.pas' {SelectionTestForm};

@@ -6,7 +6,7 @@
 interface
 
 uses
-  DUnitX.TestFramework, Vcl.Forms, VirtualTrees, System.Types,
+  DUnitX.TestFramework, Vcl.Forms, VTTestForm, VirtualTrees, System.Types,
   Winapi.Messages, Winapi.Windows, Vcl.ComCtrls, VirtualTrees.Types;
 
 type
@@ -20,7 +20,7 @@ type
     TVTChangeCellEventProc = reference to procedure(Sender: TBaseVirtualTree; const Cells: TVTCellArray);
   var
     FTree: TVirtualStringTree;
-    FForm: TForm;
+    FForm: TVTTestForm;
     FNode1,
     FNode2,
     FNode3,
@@ -405,7 +405,7 @@ begin
 
   OpenClipboard;
 
-  FForm := TForm.Create(nil);
+  FForm := TVTTestForm.CreateNew(nil);
   FRichEdit := TRichEdit.Create(FForm);
   FForm.InsertControl(FRichEdit);
   FTree := TVirtualStringTree.Create(FForm);

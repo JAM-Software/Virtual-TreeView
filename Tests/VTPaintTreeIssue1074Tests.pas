@@ -21,6 +21,7 @@ uses
   Classes,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees;
 
@@ -28,7 +29,7 @@ type
   [TestFixture]
   TVTPaintTreeIssue1074Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     /// Renders via PaintTree and returns the Y positions of the horizontal grid lines.
     function RenderHLines(Mapped, Unbuffered: Boolean): TArray<Integer>;
@@ -62,7 +63,7 @@ procedure TVTPaintTreeIssue1074Tests.Setup;
 var
   Root, Child: PVirtualNode;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 420, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

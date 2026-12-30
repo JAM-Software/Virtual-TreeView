@@ -22,6 +22,7 @@ uses
   System.Types,
   Vcl.Controls,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees;
 
@@ -29,7 +30,7 @@ type
   [TestFixture]
   TVTScrollRangeIssue983Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     procedure OnGetText(Sender: TBaseVirtualTree; Node: PVirtualNode; Column: TColumnIndex;
       TextType: TVSTTextType; var CellText: string);
@@ -65,7 +66,7 @@ uses
 
 procedure TVTScrollRangeIssue983Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 320, 160);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;

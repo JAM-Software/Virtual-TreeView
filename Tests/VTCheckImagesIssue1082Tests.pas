@@ -23,6 +23,7 @@ uses
   System.Classes,
   System.SysUtils,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees,
   VirtualTrees.Types;
@@ -31,7 +32,7 @@ type
   [TestFixture]
   TVTCheckImagesIssue1082Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     function CreateTree(aCheckSupport: Boolean): TVirtualStringTree;
     /// Switches on toCheckSupport and gives all nodes a check box.
     procedure EnableCheckBoxes(aTree: TVirtualStringTree);
@@ -115,7 +116,7 @@ end;
 
 procedure TVTCheckImagesIssue1082Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 600, 400);
   fForm.Show;
   Application.ProcessMessages;

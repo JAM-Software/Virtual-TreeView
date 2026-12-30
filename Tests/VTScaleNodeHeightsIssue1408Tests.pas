@@ -22,6 +22,7 @@ uses
   System.Types,
   Vcl.Controls,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees,
   VirtualTrees.Types;
@@ -33,7 +34,7 @@ type
     const RootCount = 5;
     const ChildrenPerRoot = 50;
   var
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     procedure OnInitNode(Sender: TBaseVirtualTree; ParentNode, Node: PVirtualNode;
       var InitialStates: TVirtualNodeInitStates);
@@ -74,7 +75,7 @@ type
 
 procedure TVTScaleNodeHeightsIssue1408Tests.Setup;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 320, 200);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.BorderStyle := bsNone;

@@ -5,7 +5,7 @@ interface
 uses
   DUnitX.TestFramework,
   Classes,
-  Vcl.Forms,
+  VTTestForm,
   VirtualTrees;
 
 type
@@ -18,7 +18,7 @@ type
   TVTWorkerThreadIssue1001Tests = class
   strict private
     fTree: TTestBaseVirtualTree;
-    fForm: TForm;
+    fForm: TVTTestForm;
     procedure TreeCompareNodes(Sender: TBaseVirtualTree; Node1, Node2: PVirtualNode;
       Column: TColumnIndex; var Result: Integer);
   public
@@ -43,7 +43,7 @@ procedure TVTWorkerThreadIssue1001Tests.Setup;
 begin
   TThread.Synchronize(nil, procedure
     begin
-      fForm := TForm.Create(nil);
+      fForm := TVTTestForm.CreateNew(nil);
       fTree := TTestBaseVirtualTree.Create(fForm);
       fTree.TreeOptions.AutoOptions:= fTree.TreeOptions.AutoOptions - [toAutoSort];
       fTree.OnCompareNodes:= TreeCompareNodes;

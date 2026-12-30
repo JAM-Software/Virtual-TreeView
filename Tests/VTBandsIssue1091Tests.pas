@@ -21,6 +21,7 @@ uses
   Classes,
   System.Types,
   Vcl.Forms,
+  VTTestForm,
   Vcl.Graphics,
   VirtualTrees;
 
@@ -28,7 +29,7 @@ type
   [TestFixture]
   TVTBandsIssue1091Tests = class
   strict private
-    fForm: TForm;
+    fForm: TVTTestForm;
     fTree: TVirtualStringTree;
     /// Renders the tree offscreen and returns the band/grid pixels as count plus checksum.
     function RenderBands(out Checksum: Cardinal): Integer;
@@ -61,7 +62,7 @@ procedure TVTBandsIssue1091Tests.Setup;
 var
   Root0, Child0, Root1: PVirtualNode;
 begin
-  fForm := TForm.Create(nil);
+  fForm := TVTTestForm.CreateNew(nil);
   fForm.SetBounds(0, 0, 420, 300);
   fTree := TVirtualStringTree.Create(fForm);
   fTree.Parent := fForm;
