@@ -728,6 +728,8 @@ const
   cDefaultText = 'Node';
   RTLFlag: array[Boolean] of Integer = (0, ETO_RTLREADING);
   AlignmentToDrawFlag: array[TAlignment] of Cardinal = (DT_LEFT, DT_RIGHT, DT_CENTER);
+
+var // Not a typed constant: WinARM64EC places those in read-only memory, so AtomicIncrement() would fail
   gInitialized: Integer = 0;           // >0 if global structures have been initialized; otherwise 0
 
 //// initialization of stuff global to the unit
